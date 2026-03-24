@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ניהול משימות - {{ user.team.name }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --laser-pink: #FF0066;
+            --dark-bg: #050505;
+            --card-bg: #111216;
+            --border-color: #1f2023;
+            --text-gray: #8e8e8e;
+        }
+
+        body { background-color: var(--dark-bg); color: #ffffff; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .main-container { margin-top: 40px; max-width: 1100px; }
+
+        /* כותרת עליונה */
+        .dashboard-header {
+            background: var(--card-bg); border-radius: 12px; padding: 30px;
+            margin-bottom: 25px; border: 1px solid var(--border-color);
+        }
+        .page-title { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 5px; font-family: 'Segoe UI'}
+        .page-title span { color: var(--laser-pink); font-family: 'Segoe UI'}
+        .page-subtitle { color: var(--text-gray); font-size: 1rem; }
+
+        /* כפתורים ופעולות */
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+        .role-badge-dark {
+            background-color: #1a1b1f; color: white; padding: 10px 20px;
+            border-radius: 10px; font-weight: 700; border: 1px solid var(--border-color);
+        }
+
+
+
+        .new-task-btn {
+            background: var(--laser-pink); color: white; border-radius: 10px;
+            padding: 10px 25px; font-weight: 700; text-decoration: none; transition: 0.2s;
+        }
+        .new-task-btn:hover { background: #e6005c; color: white; transform: translateY(-2px); }
+
+        .nav-icon-link { color: var(--text-gray); font-size: 1.4rem; transition: 0.3s; text-decoration: none; }
+        .nav-icon-link:hover { color: var(--laser-pink); }
+
+        /* סינון */
+        .filter-bar { background: var(--card-bg); border-radius: 12px; padding: 20px; border: 1px solid var(--border-color); margin-bottom: 30px; }
+        .btn-filter {
+            border-radius: 8px; padding: 8px 18px; font-weight: 600; font-size: 0.85rem;
+            border: 1px solid #2d2e33; background: #1a1b1f; color: var(--text-gray);
+            transition: 0.2s; text-decoration: none; margin-left: 8px;
+        }
+        .btn-filter.active-filter { border-color: var(--laser-pink); color: var(--laser-pink); }
+
+        /* --- כרטיסי משימות עם אפקט UX --- */
+        .task-card {
+            background: var(--card-bg); border-radius: 12px; padding: 25px; margin-bottom: 15px;
+            display: grid; grid-template-columns: 50px 1fr auto; align-items: center; gap: 20px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, border-color 0.3s ease; /* אנימציה חלקה */
+        }
+
+        /* אפקט הזזה שמאלה ב-Hover */
+        .task-card:hover {
+            transform: translateX(-10px); /* זז שמאלה */
+            border-color: #333;
+            box-shadow: 10px 0 20px rgba(0,0,0,0.4);
+        }
+
+        .card-open { border-right: 5px solid var(--laser-pink); }
+        .card-active { border-right: 5px solid #39FF14; }
+        .card-completed { border-right: 5px solid #EB1616; }
+
+        .status-icon { font-size: 1.5rem; display: flex; justify-content: center; }
+        .card-open .status-icon { color: var(--laser-pink); }
+        .card-active .status-icon { color: #39FF14; }
+        .card-completed .status-icon { color: #EB1616; }
+
+        /* כפתורי פעולה בתוך הכרטיס */
+        .btn-take-task { background-color: var(--laser-pink); color: white; border: none; font-weight: 700; border-radius: 6px; padding: 10px 22px; text-decoration: none; }
+        .btn-finish-task { background-color: #39FF14; color: #000; border: none; font-weight: 700; border-radius: 6px; padding: 10px 22px; text-decoration: none; }
+        .btn-finish-task2 { background-color: #EB1616; color: #000; border: none; font-weight: 700; border-radius: 6px; padding: 10px 22px; text-decoration: none; }
+
+        .action-btn {
+            width: 40px; height: 40px; border-radius: 8px; border: 1px solid #2d2e33;
+            background: #1a1b1f; color: var(--text-gray); display: inline-flex;
+            align-items: center; justify-content: center; text-decoration: none; transition: 0.2s;
+        }
+        .btn-as-link {
+    background: none;        /* מבטל את הרקע האפור */
+    border: none;            /* מבטל את המסגרת */
+    padding: 0;              /* מבטל ריווח פנימי */
+    font: inherit;           /* יורש את הגדרות הגופן */
+    cursor: pointer;         /* משנה את הסמן ליד (כמו בקישור) */
+    text-decoration: none;   /* מוודא שאין קו תחתון אלא אם תרצה */
+    display: inline-flex;    /* עוזר ליישור האייקון והטקסט */
+    align-items: center;
+    gap: 5px;                /* ריווח קטן בין המילה לאייקון */
+}
+
+
+        .action-btn:hover { color: white; border-color: var(--laser-pink); }
+        .btn-delete:hover { color: #EB1616; border-color: #EB1616; }
+    </style>
+</head>
+<body>
+
+<div class="container main-container">
+
+    <div class="dashboard-header d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+
+            <div>
+                <h1 class="page-title " > צוות: <span>{{ user.team.name }}</span></h1>
+                <p class="page-subtitle">שלום <b>{{ user.username }}</b>, הנה ריכוז המשימות להיום</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <div class="role-badge-dark">
+                תפקיד: {{ user.get_role_display }}
+            </div>
+
+            {% if user.role == 'admin' %}
+                <a href="{% url 'add_task' %}" class="new-task-btn">
+                    <i class="fa-solid fa-plus me-1"></i> משימה חדשה
+                </a>
+            {% endif %}
+
+        <form method="post" action="{% url 'logout' %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="nav-icon-link btn-as-link" style="font-size: 1rem;">
+                Logout <i class="fa-solid fa-power-off"></i>
+            </button>
+        </form>
+        </form>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <a href="{% url 'home' %}" class="btn-filter {% if not active_status %}active-filter{% endif %}">כל המשימות</a>
+            {% for code, name in status_choices %}
+                <a href="?status_filter={{ code }}" class="btn-filter {% if active_status == code %}active-filter{% endif %}">
+                    {{ name }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="task-list-container">
+        {% for task in tasks %}
+        <div class="task-card
+            {% if task.status == 'new' %}card-open
+            {% elif task.status == 'active' %}card-active
+            {% elif task.status == 'finished' %}card-completed{% endif %}">
+
+            <div class="status-icon">
+                {% if task.status == 'finished' %}<i class="fa-solid fa-circle-check"></i>
+                {% elif task.status == 'active' %}<i class="fa-solid fa-spinner fa-spin-slow"></i>
+                {% else %}<i class="fa-solid fa-thumbtack"></i>{% endif %}
+            </div>
+
+            <div class="task-info">
+                <h4 class="mb-1" style="font-weight: 700;">{{ task.name }}</h4>
+                <p class="mb-2" style="color: #6c7293; font-size: 0.95rem;">{{ task.description|default:"אין תיאור למשימה זו." }}</p>
+                <div style="font-size: 0.85rem; color: #555;">
+                    <i class="fa-regular fa-calendar-check me-1"></i> יעד: <b style="color:#b1b1b1">{{ task.finishDate|date:"d/m/Y" }}</b> |
+                    <i class="fa-regular fa-user me-1"></i> אחראי: <b style="color:#b1b1b1">{{ task.worker.username|default:"טרם שובץ" }}</b>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                {% if not task.worker %}
+{#                    <a href="{% url 'assign_to_me' task.id %}" class="btn-take-task">קח משימה</a>#}
+                    <form action="{% url 'assign_to_me' task.id %}" method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn-take-task">קח משימה</button>
+        </form>
+                {% endif %}
+
+                {% if task.worker == user and task.status == 'active' %}
+{#                    <a href="{% url 'mark_as_finished' task.id %}" class="btn-finish-task">סיימתי</a>#}
+                    <form action="{% url 'mark_as_finished' task.id %}" method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn-finish-task">סיימתי</button>
+        </form>
+                {% endif %}
+               {% if user.role == 'admin' and task.status == 'finished' or task.worker == user and task.status == 'finished'%}
+{#                    <a  class="btn-finish-task2">הושלם</a>#}
+                   <span class="btn-finish-task2">הושלם</span>
+                {% endif %}
+
+                {% if user.role == 'admin' and task.status == 'new' %}
+                    <a href="{% url 'edit_task' task.id %}" class="action-btn" title="ערוך"><i class="fa-solid fa-pen"></i></a>
+{#                    <a href="{% url 'delete_task' task.id %}" onclick="return confirm('למחוק?')" class="action-btn btn-delete" title="מחק"><i class="fa-solid fa-trash-can"></i></a>#}
+                <form action="{% url 'delete_task' task.id %}" method="post" style="display: inline;" onsubmit="return confirm('למחוק?')">
+            {% csrf_token %}
+            <button type="submit" class="action-btn btn-delete" title="מחק">
+                <i class="fa-solid fa-trash-can"></i>
+            </button>
+        </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

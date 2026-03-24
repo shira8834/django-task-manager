@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>התחברות - TaskMaster</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-yellow: #EAFF00;
+            --dark-bg: #050505;
+            --card-bg: #111216;
+            --input-bg: #1a1b1f;
+            --border-color: #2d2e33;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; margin: 0;
+        }
+
+        .login-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 380px; /* רוחב מצומצם למראה נקי */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+
+        /* אייקון ברק זוהר */
+        .login-header i {
+            font-size: 3rem;
+            color: var(--neon-yellow);
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 12px rgba(234, 255, 0, 0.4));
+        }
+
+        .login-header h1 { font-size: 2rem; font-weight: 800; margin: 0 0 5px 0; }
+        .login-header h1 span { color: var(--neon-yellow); }
+        .subtitle { color: #666; margin-bottom: 25px; font-size: 0.9rem; }
+
+        /* אינפוטים - שמירה על גודל פונט וריווח של ההרשמה */
+        form p { margin-bottom: 20px; text-align: right; }
+        label { display: block; margin-bottom: 8px; color: #b1b1b1; font-size: 0.9rem; font-weight: 600; }
+
+        input {
+            width: 100%;
+            background-color: var(--input-bg) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 12px !important;
+            padding: 14px 18px !important;
+            color: white !important;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none !important;
+            border-color: var(--neon-yellow) !important;
+            box-shadow: 0 0 10px rgba(234, 255, 0, 0.1) !important;
+        }
+
+        /* הוראות קטנות בנקודות */
+        .helptext, ul {
+            font-size: 0.7rem !important;
+            color: #555 !important;
+            margin-top: 5px;
+            padding-right: 15px;
+            text-align: right;
+        }
+
+        .btn-login {
+            width: 100%;
+            background-color: var(--neon-yellow);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            transition: 0.2s;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: #f2ff4d;
+            box-shadow: 0 0 20px rgba(234, 255, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .footer-link {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: #555;
+        }
+        .footer-link a { color: var(--neon-yellow); text-decoration: none; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <div class="login-header">
+        <i class="fa-solid fa-user-tie"></i>
+        <h1><span>Task</span>Master</h1>
+        <p class="subtitle">התחברות למערכת</p>
+    </div>
+
+    <form method="POST" action="/login/">
+        {% csrf_token %}
+        <div class="form-wrapper">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn-login">Log In</button>
+    </form>
+
+    <div class="footer-link">
+        עוד לא רשום? <a href="/register/">הירשם עכשיו</a>
+    </div>
+</div>
+
+</body>
+</html>

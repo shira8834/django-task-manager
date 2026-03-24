@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster - הוספת משימה</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        /* עיצוב שחור עמוק עם דגש אדום #EB1616 */
+        body { background-color: #050505; color: #ffffff; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .main-container { margin-top: 50px; max-width: 550px; }
+
+        /* כרטיס הטופס המרכזי */
+        .form-card {
+            background: #111216; border-radius: 12px; padding: 0;
+            border: 1px solid #1f2023; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        /* פס לוגו עליון */
+        .card-header-logo {
+            background: #111216; padding: 20px 30px; border-bottom: 1px solid #1f2023;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .logo-text { color: #EB1616; font-weight: 800; font-size: 1.5rem; margin: 0; }
+        .logo-icon { color: #EB1616; font-size: 1.5rem; }
+
+        /* תוכן הטופס */
+        .card-body { padding: 30px 40px; }
+
+        h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 15px; color: #ffffff; }
+        .user-info-section { color: #8e8e8e; font-size: 0.9rem; margin-bottom: 25px; line-height: 1.6; }
+        .user-info-section b { color: #ffffff; }
+        .team-tag { color: #EB1616; font-weight: bold; }
+
+        /* עיצוב שדות קלט (Inputs) */
+        label { display: block; margin-bottom: 8px; font-weight: 500; color: #b1b1b1; font-size: 0.9rem; }
+        input, select, textarea {
+            width: 100%; padding: 12px 15px; margin-bottom: 20px;
+            background-color: #1a1b1f !important; border: 1px solid #2d2e33 !important;
+            border-radius: 6px; color: white !important; transition: 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #EB1616 !important; outline: none; background-color: #1e1f24 !important;
+        }
+
+        /* כפתור אדום #EB1616 */
+        .btn-submit-red {
+            background-color: #EB1616; color: white; border: none; font-weight: 700;
+            width: 100%; padding: 15px; border-radius: 6px; transition: 0.2s;
+            font-size: 1.1rem; margin-top: 10px;
+        }
+        .btn-submit-red:hover {
+            background-color: #c41212; transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(235, 22, 22, 0.4);
+        }
+
+
+
+        /* קישור חזרה */
+        .back-link {
+            display: block; text-align: center; margin-top: 25px; margin-bottom: 30px;
+            color: #EB1616; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+        }
+        .back-link:hover { color: #ffffff; }
+
+        /* תיקון עבור Django Forms */
+        p { margin-bottom: 0; }
+        ul.errorlist { list-style: none; padding: 0; color: #EB1616; font-size: 0.85rem; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container main-container">
+    <div class="form-card">
+        <div class="card-header-logo">
+            <i class="fa-solid fa-file-circle-plus logo-icon" style="font-size: 1.4rem; color: #EB1616;"></i>
+            <span class="logo-text">TaskMaster</span>
+        </div>
+
+        <div class="card-body">
+            <h1>הוספת משימה חדשה</h1>
+
+            <div class="user-info-section">
+                שלום, <b>{{ user.username }}</b> <br>
+                {% if user.team %}
+                    הצוות שלך: <span class="team-tag">{{ user.team.name }}</span> | הרשאה: <b>{{ user.role }}</b>
+                {% else %}
+                    <span style="color: #EB1616;">⚠️ אזהרה: אינך משויך לצוות!</span>
+                {% endif %}
+            </div>
+
+            <form method="POST" action="{% url 'add_task' %}">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            {{ field.errors }}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn-submit-red">צור משימה חדשה</button>
+            </form>
+
+            <a href="{% url 'home' %}" class="back-link">← חזרה לרשימה</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

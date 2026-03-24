@@ -1,0 +1,186 @@
+{% load django_bootstrap5 %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>TaskMaster Admin - Dashboard</title>
+
+ {# טעינת ה-CSS של בוטסטראפ מהספרייה המקומית #}
+ {% bootstrap_css %}
+
+ <style>
+ /* הגדרות צבעים ועיצוב בסגנון ה-Dashboard הכהה */
+ :root {
+ --bg-body: #060813;
+ --card-bg: #0c0e25;
+ --accent-purple: #a18cd1;
+ --accent-blue: #6e7aff;
+ --border-color: #1f224a;
+ }
+
+ body {
+ background-color: var(--bg-body);
+ color: white;
+ font-family: 'Segoe UI', system-ui, sans-serif;
+ }
+
+ /* מכולה (Container) מעוצבת בסגנון זכוכית */
+ .glass-card {
+ background: var(--card-bg);
+ border: 1px solid var(--border-color);
+ border-radius: 40px;
+ padding: 2.5rem;
+ }
+
+ .text-gradient {
+ background: linear-gradient(to right, #a18cd1, #fbc2eb);
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ font-weight: 800;
+ }
+
+ /* כפתורי הפילטר */
+ .btn-filter {
+ background: transparent;
+ color: #b0b3c1;
+ border: 1px solid #2d3161;
+ border-radius: 12px;
+ padding: 8px 20px;
+ font-weight: 600;
+ font-size: 0.8rem;
+ transition: 0.3s;
+ }
+
+ .btn-filter.active {
+ border-color: var(--accent-blue);
+ box-shadow: 0 0 15px rgba(110, 122, 255, 0.4);
+ color: white;
+ background: rgba(110, 122, 255, 0.05);
+ }
+
+ /* כרטיס משימה */
+ .task-card {
+ background: var(--card-bg);
+ border: 1px solid var(--border-color);
+ border-radius: 35px;
+ padding: 1.5rem 2rem;
+ margin-bottom: 1.5rem;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ transition: transform 0.2s;
+ }
+
+ .task-card:hover {
+ transform: scale(1.01);
+ border-color: var(--accent-blue);
+ }
+
+ .task-icon {
+ width: 70px;
+ height: 70px;
+ border-radius: 20px;
+ background: rgba(110, 122, 255, 0.1);
+ border: 1px solid rgba(110, 122, 255, 0.3);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ font-size: 2rem;
+ color: var(--accent-blue);
+ }
+
+ .btn-action {
+ background: #1a1d3d;
+ border: 1px solid #2d3161;
+ color: white;
+ width: 45px;
+ height: 45px;
+ border-radius: 12px;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ text-decoration: none;
+ }
+ </style>
+</head>
+<body>
+        <h3>היי {{ user.username }},</h3>
+
+<div class="container py-5">
+ <div class="d-flex justify-content-between align-items-center mb-5">
+ <div class="d-flex align-items-center gap-3">
+ <a href="{% url 'logout' %}" class="btn btn-dark border-secondary rounded-pill px-4 btn-sm"> Log Out</a>
+ <div class="small">
+ <span class="text-secondary d-block" style="font-size: 0.7rem;">CONNECTED USER</span>
+ <span class="text-white font-monospace">● admin</span>
+ </div>
+ </div>
+ <div class="h4 mb-0 fw-bold">Task<span class="text-primary">Master</span></div>
+ </div>
+
+ <div class="glass-card mb-4 d-flex justify-content-between align-items-center">
+ <div>
+ <h1 class="display-3 mb-0"><span class="text-gradient">Admin</span> Dashboard</h1>
+ <p class="text-primary fw-bold mt-3 mb-0">● Viewing: All System Tasks</p>
+ </div>
+ <a href="{% url 'add_task' %}" class="btn btn-outline-primary rounded-4 px-4 py-3 fw-bold shadow-sm">
+ + New Task
+ </a>
+ </div>
+
+ <div class="glass-card p-4 mb-5 d-flex align-items-center gap-4 flex-wrap">
+ <div class="d-flex align-items-center gap-3">
+ <span class="text-secondary small fw-bold text-uppercase">Filter Ownership</span>
+ <button class="btn btn-filter active">All Tasks</button>
+ </div>
+ <div class="vr bg-secondary opacity-25" style="height: 30px;"></div>
+ <div class="d-flex align-items-center gap-2">
+ <span class="text-secondary small fw-bold text-uppercase">Status</span>
+ <button class="btn btn-filter">SHOW ALL</button>
+ <button class="btn btn-filter">NEW</button>
+ <button class="btn btn-filter">IN_PROGRESS</button>
+ </div>
+ </div>
+
+ <div class="task-list">
+ {% for task in tasks %}
+ <div class="task-card">
+ <div class="d-flex align-items-center gap-4">
+ <div class="task-icon"> </div>
+ <div>
+ <div class="d-flex align-items-center gap-2">
+ <h4 class="mb-0 fw-bold">{{ task.name }}</h4>
+ <span class="badge bg-dark border border-secondary text-uppercase" style="font-size: 0.6rem;">{{ task.status|default:"New" }}</span>
+ </div>
+ <p class="text-secondary mb-2 mt-1">{{ task.description|default:"אין תיאור"  }}</p>
+ <div class="d-flex gap-4 small text-primary">
+ <span> Due: {{task.finishDate}}</span>
+ <span> Assignee: {{ task.assigned_to|default:"Unassigned" }}</span>
+ </div>
+ </div>
+ </div>
+
+ <div class="d-flex gap-2">
+ <a href="{% url 'edit_task' task.id %}" class="btn-action"> </a>
+ <form action="{% url 'delete_task' task.id %}" method="POST" class="m-0">
+ {% csrf_token %}
+ <button type="submit" class="btn-action text-danger"> </button>
+ </form>
+ </div>
+ </div>
+ {% empty %}
+ <div class="text-center py-5">
+ <p class="text-secondary fs-4">אין משימות להצגה כרגע.</p>
+ </div>
+ {% endfor %}
+ </div>
+</div>
+
+{# טעינת ה-JS של בוטסטראפ #}
+{% bootstrap_javascript %}
+
+</body>
+</html>

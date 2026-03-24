@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הרשמה - TaskMaster</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --neon-yellow: #EAFF00;
+            --dark-bg: #050505;
+            --card-bg: #111216;
+            --input-bg: #1a1b1f;
+            --border-color: #2d2e33;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; margin: 0;
+        }
+
+        .register-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%; max-width: 500px; /* הגדלתי מעט את הרוחב בשביל הרשימה */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        .register-header { text-align: center; margin-bottom: 30px; }
+        .register-header i { font-size: 3rem; color: var(--neon-yellow); margin-bottom: 15px; }
+        .register-header h1 { font-size: 2rem; font-weight: 800; margin: 0; }
+        .register-header h1 span { color: var(--neon-yellow); }
+
+        label { display: block; margin-bottom: 8px; color: #b1b1b1; font-size: 0.9rem; font-weight: 600; }
+
+        input {
+            width: 100%; background-color: var(--input-bg) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 10px !important; padding: 12px 15px !important;
+            color: white !important; transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none !important; border-color: var(--neon-yellow) !important;
+            box-shadow: 0 0 10px rgba(234, 255, 0, 0.2) !important;
+        }
+
+        /* --- עיצוב רשימת הוראות הסיסמה (בנקודות קטנות) --- */
+        form ul {
+            font-size: 0.72rem !important; /* קטן מאוד */
+            color: #777 !important; /* אפור כהה שלא יבלוט */
+            margin-top: 8px;
+            margin-bottom: 15px;
+            padding-right: 20px; /* רווח קטן לנקודות */
+            list-style-type: disc; /* משאיר את הנקודות */
+        }
+
+        form ul li {
+            margin-bottom: 3px; /* צפוף יותר */
+        }
+
+        .helptext {
+            font-size: 0.72rem !important;
+            color: #777 !important;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .btn-register-neon {
+            width: 100%; background-color: var(--neon-yellow);
+            color: #000; border: none; border-radius: 10px;
+            padding: 14px; font-size: 1.1rem; font-weight: 800;
+            transition: 0.2s; cursor: pointer; margin-top: 10px;
+        }
+
+        .btn-register-neon:hover {
+            background-color: #f2ff4d;
+            box-shadow: 0 0 20px rgba(234, 255, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .footer-link { text-align: center; margin-top: 25px; font-size: 0.9rem; color: #8e8e8e; }
+        .footer-link a { color: var(--neon-yellow); text-decoration: none; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<div class="register-box">
+    <div class="register-header">
+        <i class="fa-solid fa-user-plus"></i>
+        <h1><span>Task</span>Master</h1>
+        <p style="color: #8e8e8e;">הרשמה למערכת ניהול משימות</p>
+    </div>
+
+    <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-register-neon">
+            Log In
+        </button>
+    </form>
+
+    <div class="footer-link">
+        כבר יש לך חשבון? <a href="{% url 'login' %}">התחבר כאן</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>404 - הדף לא נמצא</title>
+    <style>
+        body { background: #050505; color: white; text-align: center; font-family: sans-serif; padding-top: 100px; }
+        h1 { color:  #bc13fe; font-size: 5rem; margin: 0; }
+        p { color: #8e8e8e; }
+        .btn { color: white; text-decoration: none; border: 1px solid  #bc13fe; padding: 10px 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>404</h1>
+    <h2>אופס! הדף הזה הלך לאיבוד במערכת</h2>
+    <p>ייתכן שהמשימה נמחקה או שהקישור לא נכון.</p>
+    <br><br>
+    <a href="{% url 'home' %}" class="btn">חזרה למשימות שלי</a>
+</body>
+</html>
